@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroQuest - Groundwater Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tint"></i>
+                    <h1>HydroQuest</h1>
+                </div>
+                
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-map-marked-alt"></i> Map View</a></li>
+                        <li><a href="#"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                        <li><a href="#"><i class="fas fa-bell"></i> Alerts</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Real-Time <span>Groundwater Monitoring</span> for Sustainable Water Management</h1>
+                    <p>Access real-time data from 5,260 DWLR stations across India. Make informed decisions with our advanced analytics and predictive insights.</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary"><i class="fas fa-play-circle"></i> Watch Demo</button>
+                        <button class="btn btn-outline"><i class="fas fa-download"></i> Download Report</button>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="value">5,260</span>
+                            <span class="label">Active Stations</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="value">127</span>
+                            <span class="label">Alert Zones</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="value">68%</span>
+                            <span class="label">Avg. Recharge Rate</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="hero-image-placeholder">
+                        <i class="fas fa-water" style="font-size: 3rem; margin-right: 15px;"></i>
+                        Groundwater Monitoring Visualization
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <section class="dashboard">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Groundwater Monitoring Dashboard</h2>
+                    <p>Real-time data from 5,260 DWLR stations across India</p>
+                </div>
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Last 30 Days</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card fade-in">
+                    <i class="fas fa-water"></i>
+                    <h3>AVERAGE WATER LEVEL</h3>
+                    <div class="value">42.6 m</div>
+                    <div class="trend down"><i class="fas fa-arrow-down"></i> 1.2m from last month</div>
+                </div>
+                
+                <div class="stat-card fade-in delay-1">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>RECHARGE RATE</h3>
+                    <div class="value">68.2%</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> 5.3% from last quarter</div>
+                </div>
+                
+                <div class="stat-card fade-in delay-2">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>ALERT ZONES</h3>
+                    <div class="value">127</div>
+                    <div class="trend down"><i class="fas fa-arrow-down"></i> 8 from last week</div>
+                </div>
+                
+                <div class="stat-card fade-in delay-3">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>ACTIVE STATIONS</h3>
+                    <div class="value">5,260</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> All systems operational</div>
+                </div>
+            </div>
+            
+            <!-- Flowchart Section -->
+            <div class="flowchart-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>System Flowchart</h3>
+                        <button class="btn btn-outline" style="color: var(--dark); border-color: var(--border);">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                    
+                    <div class="flowchart">
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Data Collection</h4>
+                                <p>Real-time data collection from 5,260 DWLR stations across India using IoT sensors</p>
+                            </div>
+                            <div class="flow-arrow"></div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Data Transmission</h4>
+                                <p>Secure transmission of groundwater data to centralized cloud servers</p>
+                            </div>
+                            <div class="flow-arrow"></div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Data Processing & Storage</h4>
+                                <p>Data validation, cleaning, and storage in secure databases</p>
+                            </div>
+                            <div class="flow-arrow"></div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Analysis & Machine Learning</h4>
+                                <p>Advanced analytics and ML algorithms for trend analysis and prediction</p>
+                            </div>
+                            <div class="flow-arrow"></div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Visualization & Dashboard</h4>
+                                <p>Interactive dashboards for data visualization and exploration</p>
+                            </div>
+                            <div class="flow-arrow"></div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Alerts & Notifications</h4>
+                                <p>Automated alerts for critical groundwater levels and trends</p>
+                            </div>
+                            <div class="flow-arrow"></div>
+                        </div>
+                        
+                        <div class="flow-step">
+                            <div class="flow-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="flow-content">
+                                <h4>Stakeholder Access</h4>
+                                <p>Researchers, policymakers, and farmers access insights for decision making</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts and Map -->
+            <div class="visualizations">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Water Level Trends</h3>
+                        <select id="region-select" class="btn-outline" style="padding: 10px 16px; border-radius: 8px; font-size: 16px;">
+                            <option>National Average</option>
+                            <option>Northern Region</option>
+                            <option>Southern Region</option>
+                            <option>Eastern Region</option>
+                            <option>Western Region</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="waterLevelChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recharge Assessment</h3>
+                        <select id="recharge-select" class="btn-outline" style="padding: 10px 16px; border-radius: 8px; font-size: 16px;">
+                            <option>Last 6 Months</option>
+                            <option>Last Year</option>
+                            <option>Last 2 Years</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="rechargeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>DWLR Stations Map</h3>
+                    <div style="display: flex; gap: 16px;">
+                        <button class="btn btn-outline" style="color: var(--dark); border-color: var(--border);">
+                            <i class="fas fa-filter"></i> Filter Stations
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                </div>
+                <div id="map"></div>
+            </div>
+            
+            <!-- Notifications -->
+            <div class="notifications">
+                <div class="card-header">
+                    <h3>Recent Alerts</h3>
+                    <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 600; font-size: 16px;">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="notification-list">
+                    <div class="notification">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div class="notification-content">
+                            <h4>Over-extraction Alert - Rajasthan</h4>
+                            <p>Water levels in Jhunjhunu district have dropped by 25% in the last month</p>
+                        </div>
+                        <time>2 hours ago</time>
+                    </div>
+                    
+                    <div class="notification warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="notification-content">
+                            <h4>Low Recharge Rate - Maharashtra</h4>
+                            <p>Beed district shows recharge rates 40% below seasonal average</p>
+                        </div>
+                        <time>5 hours ago</time>
+                    </div>
+                    
+                    <div class="notification">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div class="notification-content">
+                            <h4>Critical Level - Karnataka</h4>
+                            <p>Kolar district groundwater levels approaching critical threshold</p>
+                        </div>
+                        <time>Yesterday</time>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HydroQuest</h3>
+                    <p>Real-time groundwater resource evaluation using DWLR data for sustainable water management across India.</p>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-phone"></i> +91-11-23456789</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@hydroquest.gov.in</a>
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> New Delhi, India</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="#"><i class="fas fa-map-marked-alt"></i> Map View</a>
+                        <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+                        <a href="#"><i class="fas fa-bell"></i> Alerts</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-book"></i> Documentation</a>
+                        <a href="#"><i class="fas fa-file-pdf"></i> Reports</a>
+                        <a href="#"><i class="fas fa-graduation-cap"></i> Training</a>
+                        <a href="#"><i class="fas fa-hands-helping"></i> Support</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 HydroQuest - Smart India Hackathon 2025 | Team ID: 25068</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
